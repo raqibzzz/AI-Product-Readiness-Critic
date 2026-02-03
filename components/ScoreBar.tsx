@@ -13,12 +13,12 @@ export function ScoreBar({ label, score, max }: ScoreBarProps) {
   return (
     <div className="mb-3">
       <div className="flex justify-between text-sm mb-1">
-        <span className="font-medium">{label}</span>
-        <span className="text-gray-600">{score}/{max}</span>
+        <span className="font-medium text-gray-200">{label}</span>
+        <span className="text-gray-400">{score}/{max}</span>
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-2.5">
+      <div className="w-full bg-gray-800 rounded-full h-2.5 overflow-hidden">
         <div
-          className={`${color} h-2.5 rounded-full transition-all duration-300`}
+          className={`${color} h-full rounded-full transition-all duration-300`}
           style={{ width: `${percentage}%` }}
         />
       </div>

@@ -63,23 +63,23 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-gray-950 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+          <h1 className="text-4xl font-bold text-gray-100 mb-2">
             AI Product Readiness Critic
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-400">
             Get structured readiness reviews for your product specs
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-6 mb-8 border border-gray-200">
+        <form onSubmit={handleSubmit} className="bg-gray-900 rounded-lg shadow-md p-6 mb-8 border border-gray-800">
           <div className="space-y-6">
             <div>
               <label
                 htmlFor="text"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="block text-sm font-medium text-gray-300 mb-2"
               >
                 Paste your PRD / Feature spec / User story / Release notes /
                 Landing page copy
@@ -89,7 +89,7 @@ export default function Home() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={12}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y"
+                className="w-full px-4 py-2 bg-gray-800 text-gray-100 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y placeholder:text-gray-500"
                 placeholder="Paste your content here..."
                 required
               />
@@ -99,7 +99,7 @@ export default function Home() {
               <div>
                 <label
                   htmlFor="artifactType"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Artifact Type
                 </label>
@@ -109,7 +109,7 @@ export default function Home() {
                   onChange={(e) =>
                     setArtifactType(e.target.value as ArtifactType)
                   }
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-gray-800 text-gray-100 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="PRD">PRD</option>
                   <option value="Feature spec">Feature spec</option>
@@ -122,7 +122,7 @@ export default function Home() {
               <div>
                 <label
                   htmlFor="persona"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Persona
                 </label>
@@ -130,7 +130,7 @@ export default function Home() {
                   id="persona"
                   value={persona}
                   onChange={(e) => setPersona(e.target.value as Persona)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-gray-800 text-gray-100 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="QA Engineer">QA Engineer</option>
                   <option value="PM">PM</option>
@@ -142,7 +142,7 @@ export default function Home() {
               <div>
                 <label
                   htmlFor="strictness"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Strictness
                 </label>
@@ -150,7 +150,7 @@ export default function Home() {
                   id="strictness"
                   value={strictness}
                   onChange={(e) => setStrictness(e.target.value as Strictness)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-gray-800 text-gray-100 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="Gentle">Gentle</option>
                   <option value="Normal">Normal</option>
@@ -162,7 +162,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={loading || !text.trim()}
-              className="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              className="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
             >
               {loading ? "Reviewing..." : "Review Readiness"}
             </button>
@@ -170,16 +170,16 @@ export default function Home() {
         </form>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-8">
-            <h3 className="text-red-800 font-semibold mb-2">Error</h3>
-            <p className="text-red-700 text-sm">{error}</p>
+          <div className="bg-red-950 border border-red-800 rounded-lg p-4 mb-8">
+            <h3 className="text-red-300 font-semibold mb-2">Error</h3>
+            <p className="text-red-400 text-sm">{error}</p>
           </div>
         )}
 
         {loading && (
-          <div className="bg-white rounded-lg shadow-md p-8 border border-gray-200 text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-            <p className="text-gray-600">Generating your readiness review...</p>
+          <div className="bg-gray-900 rounded-lg shadow-md p-8 border border-gray-800 text-center">
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-4"></div>
+            <p className="text-gray-400">Generating your readiness review...</p>
           </div>
         )}
 

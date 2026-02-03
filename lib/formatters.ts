@@ -37,22 +37,22 @@ export function formatJiraChecklist(review: Review): string {
 export function getStatusColor(status: "ready" | "needs_work" | "not_ready"): string {
   switch (status) {
     case "ready":
-      return "bg-green-100 text-green-800 border-green-300";
+      return "bg-green-900/50 text-green-300 border-green-700";
     case "needs_work":
-      return "bg-yellow-100 text-yellow-800 border-yellow-300";
+      return "bg-yellow-900/50 text-yellow-300 border-yellow-700";
     case "not_ready":
-      return "bg-red-100 text-red-800 border-red-300";
+      return "bg-red-900/50 text-red-300 border-red-700";
   }
 }
 
 export function getSeverityColor(severity: "low" | "medium" | "high"): string {
   switch (severity) {
     case "low":
-      return "bg-blue-100 text-blue-800 border-blue-300";
+      return "bg-blue-900/50 text-blue-300 border-blue-700";
     case "medium":
-      return "bg-yellow-100 text-yellow-800 border-yellow-300";
+      return "bg-yellow-900/50 text-yellow-300 border-yellow-700";
     case "high":
-      return "bg-red-100 text-red-800 border-red-300";
+      return "bg-red-900/50 text-red-300 border-red-700";
   }
 }
 
